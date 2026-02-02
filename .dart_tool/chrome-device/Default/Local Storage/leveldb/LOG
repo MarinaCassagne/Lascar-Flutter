@@ -1,0 +1,12 @@
+2026/01/26-16:08:22.163 754c Reusing MANIFEST C:\Users\GABINT~1\AppData\Local\Temp\flutter_tools.a1b8da32\flutter_tools_chrome_device.2286c0cc\Default\Local Storage\leveldb/MANIFEST-000001
+2026/01/26-16:08:22.168 754c Recovering log #3
+2026/01/26-16:08:22.169 754c Reusing old log C:\Users\GABINT~1\AppData\Local\Temp\flutter_tools.a1b8da32\flutter_tools_chrome_device.2286c0cc\Default\Local Storage\leveldb/000003.log 
+2026/01/26-16:13:11.107 1fc4 Level-0 table #5: started
+2026/01/26-16:13:11.112 1fc4 Level-0 table #5: 14423 bytes OK
+2026/01/26-16:13:11.113 1fc4 Delete type=0 #3
+2026/01/26-16:19:11.110 1fc4 Level-0 table #7: started
+2026/01/26-16:19:11.115 1fc4 Level-0 table #7: 86644 bytes OK
+2026/01/26-16:19:11.116 1fc4 Delete type=0 #4
+2026/01/26-16:50:49.765 1fc4 Level-0 table #9: started
+2026/01/26-16:50:49.769 1fc4 Level-0 table #9: 13364 bytes OK
+2026/01/26-16:50:49.771 1fc4 Delete type=0 #6
