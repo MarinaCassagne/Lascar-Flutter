@@ -11,38 +11,46 @@ class RegisterPage extends StatelessWidget { // Une page "statique" (pas d'état
     return Scaffold( // Scaffold = page standard Flutter (header, body, drawer, footer, etc.)
       resizeToAvoidBottomInset: true, // Évite que le clavier cache les champs (ajuste la page)
 
-      // ICI on ajoute le Drawer --> pour un menu burger
-      drawer: Drawer( // Drawer = menu qui glisse depuis la gauche
-        child: SafeArea( // Évite d'être sous la barre du téléphone (notch)
-          child: ListView( // Liste verticale scrollable
-            padding: EdgeInsets.zero, // Enlève le padding automatique
-            children: const [ // Children de la ListView (const = widgets immuables optimisés)
-              DrawerHeader( // En-tête du menu
-                decoration: BoxDecoration( // Décoration de la zone
-                  color: Color(0xFFAEDDFF), // Couleur de fond du header
-                ),
-                child: Text( // Texte affiché dans le header
-                  "Menu",
-                  style: TextStyle( // Style du texte
-                    fontSize: 22, // Taille
-                    fontWeight: FontWeight.w800, // Gras
-                    color: Color(0xFF0B2D57), // Couleur du texte
-                  ),
-                ),
-              ),
-              ListTile( // Une ligne cliquable du menu
-                leading: Icon(Icons.person), // Icône à gauche
-                title: Text("Sincrire"), // Texte affiché
-              ),
-              ListTile( // Deuxième choix du menu
-                leading: Icon(Icons.settings), // Icône à gauche
-                title: Text("Se connecter"), // Texte affiché
-              ),
-            ],
+      drawer: Drawer(
+  child: SafeArea(
+    child: ListView(
+      padding: EdgeInsets.zero,
+      children: [
+        const DrawerHeader(
+          decoration: BoxDecoration(
+            color: Color(0xFFAEDDFF),
+          ),
+          child: Text(
+            "Menu",
+            style: TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.w800,
+              color: Color(0xFF0B2D57),
+            ),
           ),
         ),
-      ),
-      // fin du Drawer
+
+        ListTile(
+          leading: const Icon(Icons.person),
+          title: const Text("S'inscrire"),
+          onTap: () {
+            Navigator.pop(context); // ferme le drawer
+            Navigator.pushReplacementNamed(context, '/login'); // reste sur Register
+          },
+        ),
+
+        ListTile(
+          leading: const Icon(Icons.settings),
+          title: const Text("Se connecter"),
+          onTap: () {
+            Navigator.pop(context);
+            Navigator.pushReplacementNamed(context, '/'); // va vers Connexion
+          },
+        ),
+      ],
+    ),
+  ),
+),
 
       // FOOTER ICI (et pas dans le Column)
       bottomNavigationBar: Padding( // Zone en bas de l'écran
