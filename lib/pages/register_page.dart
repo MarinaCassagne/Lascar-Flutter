@@ -312,7 +312,7 @@ class _RegisterFormCardState extends State<_RegisterFormCard> {
   final _prenomC = TextEditingController(); // Garde le texte du champ prénom
   final _nomC = TextEditingController(); // Garde le texte du champ nom
   final _dateNaissanceC = TextEditingController(); // Texte date naissance
-  final _ageC = TextEditingController(); // Texte âge
+  //final _ageC = TextEditingController(); // Texte âge
   final _telC = TextEditingController(); // Texte téléphone
   final _emailC = TextEditingController(); // Texte email
   final _mdpC = TextEditingController(); // Texte mot de passe
@@ -330,7 +330,7 @@ class _RegisterFormCardState extends State<_RegisterFormCard> {
     _prenomC.dispose(); // Libère le controller
     _nomC.dispose();
     _dateNaissanceC.dispose();
-    _ageC.dispose();
+    //_ageC.dispose();
     _telC.dispose();
     _emailC.dispose();
     _mdpC.dispose();
@@ -344,7 +344,7 @@ class _RegisterFormCardState extends State<_RegisterFormCard> {
     setState(() => _loading = true); // Met loading à true => refresh UI
 
     try {
-      final url = Uri.parse("https://localhost:8000/api/users/register"); // URL API fake (test)
+      final url = Uri.parse("http://localhost:8000/api/users/register"); // URL API fake (test)
       final body = { // Données envoyées (Map)
         "prenom": _prenomC.text.trim(), // Prénom sans espaces au début/fin
         "nom": _nomC.text.trim(), // Nom
@@ -368,9 +368,12 @@ class _RegisterFormCardState extends State<_RegisterFormCard> {
           const SnackBar(content: Text("Inscription envoyée à l’API ça marche !!")),
         );
 
-        // preuve console pour ton dossier :
-        // ignore: avoid_print
-        print(res.body); // Affiche la réponse JSON dans la console
+        // Redirection après 1 seconde (optionnel pour laisser voir le SnackBar)
+  await Future.delayed(const Duration(seconds: 1));
+
+  if (!mounted) return;
+
+  Navigator.pushReplacementNamed(context, '/connexion');//redirige vers la page connexion
 
         _formKey.currentState?.reset(); // Reset les champs du formulaire (validation etc.)
         _prenomC.clear(); // Vide les controllers (texte)

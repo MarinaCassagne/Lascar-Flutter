@@ -353,9 +353,13 @@ class _RegisterFormCardState extends State<_RegisterFormCard> {
           const SnackBar(content: Text("connexion envoyée à l’API ça marche !!")),
         );
 
-        // preuve console pour ton dossier :
-        // ignore: avoid_print
-        print(res.body); // Affiche la réponse JSON dans la console
+        // Optionnel : laisse 1 seconde pour voir le SnackBar
+  await Future.delayed(const Duration(seconds: 1));
+
+  if (!mounted) return;
+
+  // Redirection vers la page après connexion donc Administrationdprofil
+  Navigator.pushReplacementNamed(context, '/Administrationduprofil');//route
 
         _formKey.currentState?.reset(); // Reset les champs du formulaire (validation etc.)
 

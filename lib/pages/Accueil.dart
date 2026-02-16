@@ -38,7 +38,7 @@ class Accueil extends StatelessWidget {
                 title: const Text("Se connecter"),
                 onTap: () {
                   Navigator.pop(context);
-                  Navigator.pushReplacementNamed(context, '/connecter');
+                  Navigator.pushReplacementNamed(context, '/connexion');
                 },
               ),
             ],
@@ -272,15 +272,63 @@ class _AccueilBody extends StatelessWidget {
             ),
           ),
 
-          const SizedBox(height: 12),
           const _SectionTitle("Derniers avis"),
-          const SizedBox(height: 10),
-          const _EmptyCard(height: 84),
+const SizedBox(height: 10),
+
+_CardShell(//block Avis
+  child: Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: const [
+      Text(
+        "Elle permet à chaque année à x0 de membres actifs de partager un trajet en France.\n"
+        "Je la note : 10/10",
+        style: TextStyle(
+          height: 1.3,
+          fontSize: 12.5,
+          color: Color(0xFF35506B),
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+      SizedBox(height: 12),
+      Text(
+        "La plateforme met en relation des conducteurs ayant des places libres avec des passagers.\n"
+        "Je la note : 10/10",
+        style: TextStyle(
+          height: 1.3,
+          fontSize: 12.5,
+          color: Color(0xFF35506B),
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+    ],
+  ),
+),//fin du block Avis
 
           const SizedBox(height: 12),
-          const _SectionTitle("Taux d'activités"),
-          const SizedBox(height: 10),
-          const _EmptyCard(height: 84),
+          const _SectionTitle("Taux d'activités"),//titre du block activités
+
+          //Début du block activités
+          _CardShell(
+  child: SizedBox(
+    height: 120,
+    width: double.infinity,
+    child: ClipRRect(
+      borderRadius: BorderRadius.circular(10),
+      child: Image.asset(
+        "graphique.png",
+        fit: BoxFit.contain, // ou BoxFit.cover si tu veux qu'elle remplisse
+        errorBuilder: (_, __, ___) => const Center(
+          child: Icon(
+            Icons.show_chart,
+            size: 40,
+            color: Color(0xFF0B2D57),
+          ),
+        ),
+      ),
+    ),
+  ),
+),//fin du block activités
+
 
           const SizedBox(height: 12),
           const _SectionTitle("Nouveau trajet"),
