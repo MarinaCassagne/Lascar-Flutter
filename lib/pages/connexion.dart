@@ -41,7 +41,7 @@ class connexion extends StatelessWidget { // Une page "statique" (pas d'état in
                 leading: Icon(Icons.settings), // Icône à gauche
                 title: Text("Se connecter"), // Texte affiché
                  onTap: () {
-              Navigator.pushNamed(context, '/');
+              Navigator.pushNamed(context, '/connexion');
                  },
               ),
             ],
@@ -93,7 +93,7 @@ class connexion extends StatelessWidget { // Une page "statique" (pas d'état in
                 elevation: 0, // Pas d’ombre
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8), // Taille intérieure
               ),
-              child: const Text("c 2025 LASCAR"), // Texte du bouton
+              child: const Text("© 2025 LASCAR"), // Texte du bouton
             ),
           ],
         ),

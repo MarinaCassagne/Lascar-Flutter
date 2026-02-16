@@ -44,7 +44,7 @@ class RegisterPage extends StatelessWidget { // Une page "statique" (pas d'état
           title: const Text("Se connecter"),
           onTap: () {
             Navigator.pop(context);
-            Navigator.pushReplacementNamed(context, '/'); // va vers Connexion
+            Navigator.pushReplacementNamed(context, '/connexion'); // va vers Connexion
           },
         ),
       ],
@@ -95,7 +95,7 @@ class RegisterPage extends StatelessWidget { // Une page "statique" (pas d'état
                 elevation: 0, // Pas d’ombre
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8), // Taille intérieure
               ),
-              child: const Text("c 2025 LASCAR"), // Texte du bouton
+              child: const Text("© 2025 LASCAR"), // Texte du bouton
             ),
           ],
         ),
@@ -344,17 +344,17 @@ class _RegisterFormCardState extends State<_RegisterFormCard> {
     setState(() => _loading = true); // Met loading à true => refresh UI
 
     try {
-      final url = Uri.parse("https://jsonplaceholder.typicode.com/posts"); // URL API fake (test)
+      final url = Uri.parse("https://localhost:8000/api/users/register"); // URL API fake (test)
       final body = { // Données envoyées (Map)
         "prenom": _prenomC.text.trim(), // Prénom sans espaces au début/fin
         "nom": _nomC.text.trim(), // Nom
-        "date_naissance": _dateNaissanceC.text.trim(), // Date
-        "age": int.parse(_ageC.text.trim()), // Convertit le texte en int
+       "date_naissance": _dateNaissanceC.text.trim(), // Date
+         // "age": int.parse(_ageC.text.trim()), // Convertit le texte en int
         "telephone": _telC.text.trim(), // Téléphone
         "email": _emailC.text.trim(), // Email
-        "password": _mdpC.text, // Mot de passe (ici en clair, juste pour test)
+        "mot_de_passe": _mdpC.text, // Mot de passe (ici en clair, juste pour test)
       };
-
+//rajouter check box permis oui ou non
       final res = await http.post( // Envoie une requête POST
         url, // vers l’URL
         headers: {"Content-Type": "application/json"}, // dit "j'envoie du JSON"
@@ -376,7 +376,7 @@ class _RegisterFormCardState extends State<_RegisterFormCard> {
         _prenomC.clear(); // Vide les controllers (texte)
         _nomC.clear();
         _dateNaissanceC.clear();
-        _ageC.clear();
+       // _ageC.clear();
         _telC.clear();
         _emailC.clear();
         _mdpC.clear();
@@ -449,21 +449,6 @@ class _RegisterFormCardState extends State<_RegisterFormCard> {
           ),
           const SizedBox(height: 14),
 
-          _LabeledField(
-            label: "Âge",
-            hint: "Âge",
-            controller: _ageC,
-            keyboardType: TextInputType.number, // clavier numérique
-            validator: (v) {
-              if (v == null || v.trim().isEmpty) return "Âge obligatoire";
-              final age = int.tryParse(v.trim()); // tente de convertir en int sans crash
-              if (age == null) return "Âge invalide";
-              if (age < 18) return "Minimum 18 ans";
-              if (age > 99) return "Âge invalide";
-              return null;
-            },
-          ),
-          const SizedBox(height: 14),
 
           _LabeledField(
             label: "Votre téléphone",
