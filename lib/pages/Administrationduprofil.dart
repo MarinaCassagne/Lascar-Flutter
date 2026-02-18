@@ -32,7 +32,7 @@ class Administrationduprofil extends StatelessWidget {
                 title: const Text("Espace membre"),//A faire
                 onTap: () {
                   Navigator.pop(context);
-                  Navigator.pushReplacementNamed(context, '');
+                  Navigator.pushReplacementNamed(context, '/Espacemembre');//redirection OK
                 },
               ),
               ListTile(

@@ -30,7 +30,7 @@ class Accueil extends StatelessWidget {
                 title: const Text("S'inscrire"),
                 onTap: () {
                   Navigator.pop(context);
-                  Navigator.pushReplacementNamed(context, '/login');
+                  Navigator.pushReplacementNamed(context, '/inscription');
                 },
               ),
               ListTile(
