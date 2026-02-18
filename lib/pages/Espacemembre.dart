@@ -193,11 +193,9 @@ class _TopBar extends StatelessWidget {
           ),
           const Spacer(),
           InkWell(
-            onTap: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text("Recherche cliquée")),
-              );
-            },
+           onTap: () {
+  Navigator.pushNamed(context, '/Recherchetrajetconnecter');//redirection au clique sur la route Recherche trajet
+},
             borderRadius: BorderRadius.circular(8),
             child: const Padding(
               padding: EdgeInsets.symmetric(horizontal: 8, vertical: 6),

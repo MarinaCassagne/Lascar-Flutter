@@ -209,13 +209,9 @@ class _TopBar extends StatelessWidget { // Widget pour la barre du haut
 
           // Recherche (icône + texte)
           InkWell( // Widget cliquable
-            onTap: () { // Quand on clique
-              ScaffoldMessenger.of(context).showSnackBar( // Affiche un petit message en bas
-                const SnackBar(
-                  content: Text("Recherche cliquée"), // texte du snack
-                ),
-              );
-            },
+           onTap: () {
+  Navigator.pushNamed(context, '/Recherchetrajet');
+},
             borderRadius: BorderRadius.circular(8), // Arrondi zone de clic
             child: const Padding( // Ajoute du padding à la zone clickable
               padding: EdgeInsets.symmetric(horizontal: 8, vertical: 6),

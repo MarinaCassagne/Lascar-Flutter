@@ -3,7 +3,9 @@ import 'pages/register_page.dart';//rejoin a l'autre page css
 import 'pages/connexion.dart';//rejoin a l'autre page css
 import 'pages/Accueil.dart';//rejoin à l'autre page css
 import 'pages/Administrationduprofil.dart'; //rejoin à l'autre page css
-import 'pages/Espacemembre.dart'; //rejoin à l'autre page css
+import 'pages/Espacemembre.dart'; //rejoin à l'autre page css Recherchetrajet
+import 'pages/Recherchetrajetconnecter.dart'; //rejoin à l'autre page css
+import 'pages/Recherchetrajet.dart'; //rejoin à l'autre page css
 
 void main() {
   runApp(const MyApp());
@@ -28,6 +30,8 @@ class MyApp extends StatelessWidget {
         '/': (context) => const Accueil(),//rejoin a la page de Accueil
         '/Administrationduprofil': (context) => const Administrationduprofil(),//rejoin a la page de Administrationduprofil
         '/Espacemembre': (context) => const Espacemembre(),//rejoin a la page de Espace
+         '/Recherchetrajetconnecter': (context) => const Recherchetrajetconnecter(),//rejoin a la page de recherche connecter
+          '/Recherchetrajet': (context) => const Recherchetrajet(),//rejoin a la page de recherche
       },
     );
   }
