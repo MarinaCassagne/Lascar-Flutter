@@ -34,7 +34,7 @@ class connexion extends StatelessWidget { // Une page "statique" (pas d'état in
               leading: Icon(Icons.person),
               title: Text("S'inscrire"),
               onTap: () {
-              Navigator.pushNamed(context, '/login');
+              Navigator.pushNamed(context, '/inscription'); //redirection 
                 },
               ),
               ListTile( // Deuxième choix du menu

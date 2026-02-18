@@ -35,7 +35,7 @@ class RegisterPage extends StatelessWidget { // Une page "statique" (pas d'état
           title: const Text("S'inscrire"),
           onTap: () {
             Navigator.pop(context); // ferme le drawer
-            Navigator.pushReplacementNamed(context, '/login'); // reste sur Register
+            Navigator.pushReplacementNamed(context, '/inscription'); // reste sur Register
           },
         ),
 

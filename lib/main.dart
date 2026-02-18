@@ -22,7 +22,7 @@ class MyApp extends StatelessWidget {
       ),
       initialRoute: '/',//les routes
       routes: {
-        '/login': (context) => const RegisterPage(),//rejoin a la page d'inscripion
+        '/inscription': (context) => const RegisterPage(),//rejoin a la page d'inscripion
         '/connexion': (context) => const connexion(),//premier page a s'ouvrire connexion
         '/': (context) => const Accueil(),//rejoin a la page de Accueil
         '/Administrationduprofil': (context) => const Administrationduprofil(),//rejoin a la page de Administrationduprofil
