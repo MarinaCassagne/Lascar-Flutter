@@ -1,66 +1,84 @@
-import 'dart:convert'; // Permet de convertir des objets Dart en JSON (et inversement)
+// Permet de convertir des objets Dart en JSON (et inversement)
+import 'dart:convert'; // <-- nécessaire pour jsonEncode / jsonDecode
 import 'package:http/http.dart' as http; // Package pour faire des requêtes HTTP (GET/POST...) vers une API
 import 'package:flutter/material.dart'; // Les widgets Flutter (Scaffold, Text, Column, etc.)
 
 // Page connexion principale
-class connexion extends StatelessWidget { // Une page "statique" (pas d'état interne) -> StatelessWidget
+class connexion extends StatelessWidget {
+  // Une page "statique" (pas d'état interne) -> StatelessWidget
   const connexion({super.key}); // Constructeur + key (utile pour Flutter)
 
-  @override // On remplace la méthode build() du parent
-  Widget build(BuildContext context) { // build() décrit l'interface à afficher
-    return Scaffold( // Scaffold = page standard Flutter (header, body, drawer, footer, etc.)
+  @override
+  // On remplace la méthode build() du parent
+  Widget build(BuildContext context) {
+    // build() décrit l'interface à afficher
+    return Scaffold(
+      // Scaffold = page standard Flutter (header, body, drawer, footer, etc.)
       resizeToAvoidBottomInset: true, // Évite que le clavier cache les champs (ajuste la page)
 
       // ICI on ajoute le Drawer --> pour un menu burger
-      drawer: Drawer( // Drawer = menu qui glisse depuis la gauche
-        child: SafeArea( // Évite d'être sous la barre du téléphone (notch)
-          child: ListView( // Liste verticale scrollable
+      drawer: Drawer(
+        // Drawer = menu qui glisse depuis la gauche
+        child: SafeArea(
+          // Évite d'être sous la barre du téléphone (notch)
+          child: ListView(
+            // Liste verticale scrollable
             padding: EdgeInsets.zero, // Enlève le padding automatique
-            children:[ // Children de la ListView (const = widgets immuables optimisés)
-              DrawerHeader( // En-tête du menu
-                decoration: BoxDecoration( // Décoration de la zone
+            children: [
+              // Children de la ListView (const = widgets immuables optimisés)
+              DrawerHeader(
+                // En-tête du menu
+                decoration: BoxDecoration(
+                  // Décoration de la zone
                   color: Color(0xFFAEDDFF), // Couleur de fond du header
                 ),
-                child: Text( // Texte affiché dans le header
+                child: Text(
+                  // Texte affiché dans le header
                   "Menu",
-                  style: TextStyle( // Style du texte
+                  style: TextStyle(
+                    // Style du texte
                     fontSize: 22, // Taille
                     fontWeight: FontWeight.w800, // Gras
                     color: Color(0xFF0B2D57), // Couleur du texte
                   ),
                 ),
               ),
-            ListTile(
-              leading: Icon(Icons.person),
-              title: Text("S'inscrire"),
-              onTap: () {
-              Navigator.pushNamed(context, '/inscription'); //redirection 
+              ListTile(
+                leading: Icon(Icons.person),
+                title: Text("S'inscrire"),
+                onTap: () {
+                  Navigator.pushNamed(context, '/inscription'); //redirection
                 },
               ),
-              ListTile( // Deuxième choix du menu
+              ListTile(
+                // Deuxième choix du menu
                 leading: Icon(Icons.settings), // Icône à gauche
                 title: Text("Se connecter"), // Texte affiché
-                 onTap: () {
-              Navigator.pushNamed(context, '/connexion');
-                 },
+                onTap: () {
+                  Navigator.pushNamed(context, '/connexion');
+                },
               ),
             ],
           ),
         ),
-      ),
-      // fin du Drawer
+      ), // fin du Drawer
 
       // FOOTER ICI (et pas dans le Column)
-      bottomNavigationBar: Padding( // Zone en bas de l'écran
+      bottomNavigationBar: Padding(
+        // Zone en bas de l'écran
         padding: const EdgeInsets.all(12), // Marge intérieure autour du footer
-        child: Row( // Met les éléments sur une ligne
+        child: Row(
+          // Met les éléments sur une ligne
           mainAxisAlignment: MainAxisAlignment.spaceBetween, // Met un élément à gauche et un à droite
           children: [
             // Logos réseaux isolés
-            Row( // Sous-ligne pour les logos
+            Row(
+              // Sous-ligne pour les logos
               children: [
-                InkWell( // InkWell = widget qui détecte le tap (clic)
-                  onTap: () { // Quand on clique
+                InkWell(
+                  // InkWell = widget qui détecte le tap (clic)
+                  onTap: () {
+                    // Quand on clique
                     // ignore: avoid_print
                     print("Instagram"); // Écrit dans la console (debug)
                   },
@@ -84,10 +102,11 @@ class connexion extends StatelessWidget { // Une page "statique" (pas d'état in
                 ),
               ],
             ),
-
-            ElevatedButton( // Bouton à droite du footer
+            ElevatedButton(
+              // Bouton à droite du footer
               onPressed: () {}, // Action quand on clique (vide ici)
-              style: ElevatedButton.styleFrom( // Style du bouton
+              style: ElevatedButton.styleFrom(
+                // Style du bouton
                 backgroundColor: Colors.grey.shade300, // Couleur de fond
                 foregroundColor: const Color(0xFF0B2D57), // Couleur du texte/icône
                 elevation: 0, // Pas d’ombre
@@ -97,15 +116,17 @@ class connexion extends StatelessWidget { // Une page "statique" (pas d'état in
             ),
           ],
         ),
-      ),
-      // fin du footer
+      ), // fin du footer
 
       //Début du corps
-      body: Container( // Container = boîte qui peut gérer taille, déco, couleur, etc.
+      body: Container(
+        // Container = boîte qui peut gérer taille, déco, couleur, etc.
         width: double.infinity, // Prend toute la largeur
         height: double.infinity, // Prend toute la hauteur
-        decoration: const BoxDecoration( // Décoration du fond
-          gradient: LinearGradient( // Dégradé de couleurs
+        decoration: const BoxDecoration(
+          // Décoration du fond
+          gradient: LinearGradient(
+            // Dégradé de couleurs
             begin: Alignment.topCenter, // Départ en haut
             end: Alignment.bottomCenter, // Arrive en bas
             colors: [
@@ -114,29 +135,37 @@ class connexion extends StatelessWidget { // Une page "statique" (pas d'état in
             ],
           ),
         ),
-
         //début des grids
-        child: SafeArea( // Évite les zones système (notch etc.)
-          child: Column( // Organisation verticale
+        child: SafeArea(
+          // Évite les zones système (notch etc.)
+          child: Column(
+            // Organisation verticale
             children: [
               const _TopBar(), // Barre du haut (widget séparé)
-              Expanded( // Prend tout l'espace restant sous la barre du haut
-                child: Center( // Centre le contenu
-                  child: SingleChildScrollView( // Permet de scroller si l'écran est petit
+              Expanded(
+                // Prend tout l'espace restant sous la barre du haut
+                child: Center(
+                  // Centre le contenu
+                  child: SingleChildScrollView(
+                    // Permet de scroller si l'écran est petit
                     padding: const EdgeInsets.symmetric(
                       horizontal: 20, // Marges gauche/droite
                       vertical: 24, // Marges haut/bas
                     ),
-                    child: ConstrainedBox( // Limite la largeur max
+                    child: ConstrainedBox(
+                      // Limite la largeur max
                       constraints: const BoxConstraints(maxWidth: 1050), // Largeur maxi (web/tablette)
-                      child: LayoutBuilder( // Donne la taille dispo (pour responsive)
-                        builder: (context, c) { // c = contraintes disponibles
+                      child: LayoutBuilder(
+                        // Donne la taille dispo (pour responsive)
+                        builder: (context, c) {
+                          // c = contraintes disponibles
                           final isWide = c.maxWidth >= 900; // Si largeur >= 900 => mode grand écran
                           final left = const _IllustrationCard(); // Carte image (à gauche)
                           final right = const _RegisterFormCard(); // Carte formulaire (à droite)
 
                           return isWide
-                              ? Row( // Si écran large => côte à côte
+                              ? Row(
+                                  // Si écran large => côte à côte
                                   crossAxisAlignment: CrossAxisAlignment.start, // Alignement en haut
                                   children: [
                                     Expanded(flex: 5, child: left), // Colonne gauche (plus large)
@@ -144,7 +173,8 @@ class connexion extends StatelessWidget { // Une page "statique" (pas d'état in
                                     Expanded(flex: 4, child: right), // Colonne droite
                                   ],
                                 )
-                              : Column( // Sinon petit écran => l’un au-dessus de l’autre
+                              : Column(
+                                  // Sinon petit écran => l’un au-dessus de l’autre
                                   children: [
                                     left, // Image
                                     const SizedBox(height: 28), // Espace
@@ -163,21 +193,24 @@ class connexion extends StatelessWidget { // Une page "statique" (pas d'état in
       ),
     );
   }
-}
-//fin de la modification body
+} //fin de la modification body
 
 //bar nav
-class _TopBar extends StatelessWidget { // Widget pour la barre du haut
+class _TopBar extends StatelessWidget {
+  // Widget pour la barre du haut
   const _TopBar();
 
   @override
   Widget build(BuildContext context) {
-    return Container( // Zone de la topbar
+    return Container(
+      // Zone de la topbar
       height: 64, // Hauteur fixe
       padding: const EdgeInsets.symmetric(horizontal: 18), // Marge intérieure gauche/droite
-      decoration: const BoxDecoration( // Décoration
+      decoration: const BoxDecoration(
+        // Décoration
         color: Color(0xFFAEDDFF), // Couleur fond topbar
-        boxShadow: [ // Ombre sous la barre
+        boxShadow: [
+          // Ombre sous la barre
           BoxShadow(
             blurRadius: 14, // Flou de l’ombre
             offset: Offset(0, 4), // Décalage vers le bas
@@ -185,17 +218,21 @@ class _TopBar extends StatelessWidget { // Widget pour la barre du haut
           ),
         ],
       ),
-      child: Row( // Éléments sur une ligne
+      child: Row(
+        // Éléments sur une ligne
         children: [
-          Container( // Container pour le logo
+          Container(
+            // Container pour le logo
             width: 42, // largeur du logo
             height: 42, // hauteur du logo
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(12), // bords arrondis
             ),
-            child: ClipRRect( // Coupe l’image selon l’arrondi
+            child: ClipRRect(
+              // Coupe l’image selon l’arrondi
               borderRadius: BorderRadius.circular(12), // même arrondi que le container
-              child: Image.asset( // Image depuis assets
+              child: Image.asset(
+                // Image depuis assets
                 "Logo_LAS'CAR.png",
                 width: 100, // taille interne (pas obligatoire ici mais ok)
                 height: 100,
@@ -206,12 +243,14 @@ class _TopBar extends StatelessWidget { // Widget pour la barre du haut
           const Spacer(), // Pousse tout le reste vers la droite
 
           // Recherche (icône + texte)
-          InkWell( // Widget cliquable
-           onTap: () {
-  Navigator.pushNamed(context, '/Recherchetrajet');
+          InkWell(
+            // Widget cliquable
+            onTap: () {
+              Navigator.pushNamed(context, '/Recherchetrajet');
             },
             borderRadius: BorderRadius.circular(8), // Arrondi zone de clic
-            child: const Padding( // Ajoute du padding à la zone clickable
+            child: const Padding(
+              // Ajoute du padding à la zone clickable
               padding: EdgeInsets.symmetric(horizontal: 8, vertical: 6),
               child: Row(
                 children: [
@@ -231,8 +270,10 @@ class _TopBar extends StatelessWidget { // Widget pour la barre du haut
           const SizedBox(width: 12), // espace entre recherche et profil
 
           // Bouton profil (ouvre le Drawer modifier)
-          Builder( // Builder sert à avoir un context lié au Scaffold pour openDrawer()
-            builder: (context) => Material( // Material pour l'effet "ripple" d'InkWell
+          Builder(
+            // Builder sert à avoir un context lié au Scaffold pour openDrawer()
+            builder: (context) => Material(
+              // Material pour l'effet "ripple" d'InkWell
               color: Colors.transparent, // Pas de fond
               child: InkWell(
                 onTap: () {
@@ -260,10 +301,10 @@ class _TopBar extends StatelessWidget { // Widget pour la barre du haut
       ),
     );
   }
-}
-//fin de la nav
+} //fin de la nav
 
-class _IllustrationCard extends StatelessWidget { // Carte image
+class _IllustrationCard extends StatelessWidget {
+  // Carte image
   const _IllustrationCard();
 
   @override
@@ -281,7 +322,8 @@ class _IllustrationCard extends StatelessWidget { // Carte image
           ),
         ],
       ),
-      child: ClipRRect( // coupe l’image avec arrondi
+      child: ClipRRect(
+        // coupe l’image avec arrondi
         borderRadius: BorderRadius.circular(22),
         child: Image.asset(
           "Voiture.png", // image voiture
@@ -292,7 +334,8 @@ class _IllustrationCard extends StatelessWidget { // Carte image
   }
 }
 
-class _RegisterFormCard extends StatefulWidget { // Widget avec état (loading, controllers...)
+class _RegisterFormCard extends StatefulWidget {
+  // Widget avec état (loading, controllers...)
   const _RegisterFormCard();
 
   @override
@@ -303,26 +346,29 @@ class _RegisterFormCardState extends State<_RegisterFormCard> {
   final _formKey = GlobalKey<FormState>(); // Clé pour valider/reset le formulaire
 
   // Controllers pour récupérer les valeurs
-
   final _emailC = TextEditingController(); // Texte email
   final _mdpC = TextEditingController(); // Texte mot de passe
 
   bool _loading = false; // Sert à désactiver le bouton + afficher le spinner
 
-  bool _isValidEmail(String v) => // Fonction qui teste si l’email ressemble à un email
+  bool _isValidEmail(String v) =>
+      // Fonction qui teste si l’email ressemble à un email
       RegExp(r"^[^\s@]+@[^\s@]+\.[^\s@]+$").hasMatch(v); // Regex simple email
 
-  bool _isValidDate(String v) => // Fonction qui teste le format jj/mm/aaaa
+  bool _isValidDate(String v) =>
+      // Fonction qui teste le format jj/mm/aaaa
       RegExp(r"^\d{2}/\d{2}/\d{4}$").hasMatch(v); // Regex : 2 chiffres / 2 chiffres / 4 chiffres
 
   @override
-  void dispose() { // Appelé quand le widget est détruit (important pour éviter fuite mémoire)
+  void dispose() {
+    // Appelé quand le widget est détruit (important pour éviter fuite mémoire)
     _emailC.dispose();
     _mdpC.dispose();
     super.dispose(); // Appelle dispose() du parent
   }
 
-  Future<void> _submit() async { // Fonction async: envoie les données à l'API
+  Future<void> _submit() async {
+    // Fonction async: envoie les données à l'API
     final ok = _formKey.currentState?.validate() ?? false; // Lance tous les validate() des champs
     if (!ok) return; // Si un champ est invalide => stop
 
@@ -330,13 +376,14 @@ class _RegisterFormCardState extends State<_RegisterFormCard> {
 
     try {
       final url = Uri.parse("https://jsonplaceholder.typicode.com/posts"); // URL API fake (test)
-      final body = { // Données envoyées (Map)
-
+      final body = {
+        // Données envoyées (Map)
         "email": _emailC.text.trim(), // Email
         "password": _mdpC.text, // Mot de passe (ici en clair, juste pour test)
       };
 
-      final res = await http.post( // Envoie une requête POST
+      final res = await http.post(
+        // Envoie une requête POST
         url, // vers l’URL
         headers: {"Content-Type": "application/json"}, // dit "j'envoie du JSON"
         body: jsonEncode(body), // Convertit la Map en JSON
@@ -344,41 +391,45 @@ class _RegisterFormCardState extends State<_RegisterFormCard> {
 
       if (!mounted) return; // Sécurité: si le widget n’existe plus, on arrête
 
-      if (res.statusCode == 201 || res.statusCode == 200) { // Si succès
+      if (res.statusCode == 201 || res.statusCode == 200) {
+        // Si succès
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text("connexion envoyée à l’API ça marche !!")),
         );
 
         // Optionnel : laisse 1 seconde pour voir le SnackBar
-  await Future.delayed(const Duration(seconds: 1));
+        await Future.delayed(const Duration(seconds: 1));
+        if (!mounted) return;
 
-  if (!mounted) return;
-
-  // Redirection vers la page après connexion donc Administrationdprofil
-  Navigator.pushReplacementNamed(context, '/Administrationduprofil');//route
+        // Redirection vers la page après connexion donc Administrationdprofil
+        Navigator.pushReplacementNamed(context, '/Administrationduprofil'); //route
 
         _formKey.currentState?.reset(); // Reset les champs du formulaire (validation etc.)
-
         _emailC.clear();
         _mdpC.clear();
-      } else { // Sinon erreur API
+      } else {
+        // Sinon erreur API
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text("Erreur API: ${res.statusCode}")), // Affiche code erreur
         );
       }
-    } catch (e) { // Si exception (ex: pas internet)
+    } catch (e) {
+      // Si exception (ex: pas internet)
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(" Exception: $e")), // Affiche l’erreur
       );
-    } finally { // Toujours exécuté (succès ou erreur)
+    } finally {
+      // Toujours exécuté (succès ou erreur)
       if (mounted) setState(() => _loading = false); // Stop loading + refresh UI
     }
   }
 
   @override
-  Widget build(BuildContext context) { // UI du formulaire
-    return Form( // Widget Form pour validation
+  Widget build(BuildContext context) {
+    // UI du formulaire
+    return Form(
+      // Widget Form pour validation
       key: _formKey, // clé pour validate/reset
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start, // Aligne à gauche
@@ -392,7 +443,6 @@ class _RegisterFormCardState extends State<_RegisterFormCard> {
             ),
           ),
           const SizedBox(height: 18), // Espace verticals
-
           _LabeledField(
             label: "Votre adresse e-mail",
             hint: "E-mail",
@@ -405,7 +455,6 @@ class _RegisterFormCardState extends State<_RegisterFormCard> {
             },
           ),
           const SizedBox(height: 14),
-
           _LabeledField(
             label: "Votre mot de passe",
             hint: "Mot de passe",
@@ -418,8 +467,8 @@ class _RegisterFormCardState extends State<_RegisterFormCard> {
             },
           ),
           const SizedBox(height: 18),
-
-          SizedBox( // Taille fixe du bouton
+          SizedBox(
+            // Taille fixe du bouton
             width: 170,
             height: 44,
             child: ElevatedButton(
@@ -432,12 +481,14 @@ class _RegisterFormCardState extends State<_RegisterFormCard> {
                 elevation: 0,
               ),
               child: _loading
-                  ? const SizedBox( // Si loading => petit spinner
+                  ? const SizedBox(
+                      // Si loading => petit spinner
                       width: 18,
                       height: 18,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
-                  : const Text( // Sinon texte normal
+                  : const Text(
+                      // Sinon texte normal
                       "connexion",
                       style: TextStyle(fontWeight: FontWeight.w700),
                     ),
@@ -450,7 +501,8 @@ class _RegisterFormCardState extends State<_RegisterFormCard> {
 }
 
 // Version corrigée (avec controller) — à garder en fin de fichier
-class _LabeledField extends StatelessWidget { // Widget réutilisable pour un champ label + input
+class _LabeledField extends StatelessWidget {
+  // Widget réutilisable pour un champ label + input
   final String label; // Texte au-dessus du champ
   final String hint; // Placeholder du champ
   final bool obscure; // Si true => mot de passe masqué
@@ -470,10 +522,12 @@ class _LabeledField extends StatelessWidget { // Widget réutilisable pour un ch
 
   @override
   Widget build(BuildContext context) {
-    return Column( // label + champ en vertical
+    return Column(
+      // label + champ en vertical
       crossAxisAlignment: CrossAxisAlignment.start, // aligné à gauche
       children: [
-        Text( // Affiche le label
+        Text(
+          // Affiche le label
           label,
           style: const TextStyle(
             fontSize: 16,
@@ -484,18 +538,21 @@ class _LabeledField extends StatelessWidget { // Widget réutilisable pour un ch
         const SizedBox(height: 8), // espace entre label et champ
         SizedBox(
           height: 58, // hauteur du champ
-          child: TextFormField( // champ de formulaire (gère validation)
+          child: TextFormField(
+            // champ de formulaire (gère validation)
             controller: controller, // lie le champ au controller
             obscureText: obscure, // si true => masque le texte
             keyboardType: keyboardType, // type de clavier
             validator: validator, // validation quand on appelle form.validate()
-            decoration: InputDecoration( // décoration du champ
+            decoration: InputDecoration(
+              // décoration du champ
               hintText: hint, // texte grisé dans le champ
               hintStyle: const TextStyle(color: Color(0xFFB7C4D6)), // couleur du hint
               filled: true, // remplit le champ
               fillColor: Colors.white, // fond blanc
               contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10), // padding interne
-              border: OutlineInputBorder( // bord du champ
+              border: OutlineInputBorder(
+                // bord du champ
                 borderRadius: BorderRadius.circular(8), // arrondi
                 borderSide: BorderSide.none, // pas de bord visible
               ),
