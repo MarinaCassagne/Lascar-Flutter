@@ -7,6 +7,8 @@ import 'pages/Espacemembre.dart'; //rejoin à l'autre page css Recherchetrajet
 import 'pages/Recherchetrajetconnecter.dart'; //rejoin à l'autre page css
 import 'pages/Recherchetrajet.dart'; //rejoin à l'autre page css
 import 'pages/Listetrajets.dart'; //rejoin à l'autre page css
+import 'pages/Reservationtrajet.dart'; //rejoin à l'autre page css 
+import 'pages/DetailTrajet.dart'; //rejoin à l'autre page css DetailTrajet
 
 void main() {
   runApp(const MyApp());
@@ -28,13 +30,14 @@ class MyApp extends StatelessWidget {
       routes: {
         '/inscription': (context) => const RegisterPage(),//rejoin a la page d'inscripion
         '/connexion': (context) => const connexion(),//premier page a s'ouvrire connexion
-        '/': (context) => const Accueil(),//rejoin a la page de Accueil
+        '/DetailTrajet': (context) => const Accueil(),//rejoin a la page de Accueil
         '/Administrationduprofil': (context) => const Administrationduprofil(),//rejoin a la page de Administrationduprofil
         '/Espacemembre': (context) => const Espacemembre(),//rejoin a la page de Espace
         '/Recherchetrajetconnecter': (context) => const Recherchetrajetconnecter(),//rejoin a la page de recherche connecter
         '/Recherchetrajet': (context) => const Recherchetrajet(),//rejoin a la page de recherche
         '/Listetrajets': (context) => const Listetrajets(),//rejoin a la page de recherche corriger
-        
+        '/Reservationtrajet': (context) => const Reservationtrajet(),//rejoin a la page de recherche a la liste reservationconnecter
+        '/': (context) => const DetailTrajet(),//rejoin a la page de DetailTrajet
       },
     );
   }
