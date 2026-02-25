@@ -340,7 +340,7 @@ class _RegisterFormCardState extends State<_RegisterFormCard> {
     setState(() => _loading = true); // Met loading à true => refresh UI
 
     try {
-      final url = Uri.parse("http://localhost:8000/api/users/register"); // URL API fake (test)
+      final url = Uri.parse("http://localhost:8000/api/users/register"); // URL API  (test)
       final body = { // Données envoyées (Map)
         "prenom": _prenomC.text.trim(), // Prénom sans espaces au début/fin
         "nom": _nomC.text.trim(), // Nom

@@ -375,11 +375,11 @@ class _RegisterFormCardState extends State<_RegisterFormCard> {
     setState(() => _loading = true); // Met loading à true => refresh UI
 
     try {
-      final url = Uri.parse("https://jsonplaceholder.typicode.com/posts"); // URL API fake (test)
+      final url = Uri.parse("http://localhost:8000/api/users/register"); // URL API  (test)
       final body = {
         // Données envoyées (Map)
         "email": _emailC.text.trim(), // Email
-        "password": _mdpC.text, // Mot de passe (ici en clair, juste pour test)
+        "password": _mdpC.text, // Mot de passe
       };
 
       final res = await http.post(
