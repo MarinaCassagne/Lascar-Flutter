@@ -31,7 +31,7 @@ class MyApp extends StatelessWidget {
       routes: {
         '/inscription': (context) => const RegisterPage(),//rejoin a la page d'inscripion
         '/connexion': (context) => const connexion(),//premier page a s'ouvrire connexion
-        '/PlanningTrajets': (context) => const Accueil(),//rejoin a la page de Accueil
+        '/': (context) => const Accueil(),//rejoin a la page de Accueil
         '/Administrationduprofil': (context) => const Administrationduprofil(),//rejoin a la page de Administrationduprofil
         '/Espacemembre': (context) => const Espacemembre(),//rejoin a la page de Espace
         '/Recherchetrajetconnecter': (context) => const Recherchetrajetconnecter(),//rejoin a la page de recherche connecter
@@ -40,7 +40,7 @@ class MyApp extends StatelessWidget {
         '/Reservationtrajet': (context) => const Reservationtrajet(),//rejoin a la page de recherche a la liste reservationconnecter
         '/DetailTrajet': (context) => const DetailTrajet(),//rejoin a la page de DetailTrajet
         '/ComfirmationReservation': (context) => const ConfirmationReservation(),//rejoin a la page de ComfirmationReservation PlanningTrajets
-        '/': (context) => const PlanningTrajets(),//rejoin a la page de PlanningTrajets
+        '/PlanningTrajets': (context) => const PlanningTrajets(),//rejoin a la page de PlanningTrajets
       },
     );
   }
