@@ -27,8 +27,8 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
       ),
-      initialRoute: '/',//les routes
-      routes: {
+      initialRoute: '/',
+      routes: {//les routes
         '/inscription': (context) => const RegisterPage(),//rejoin a la page d'inscripion
         '/connexion': (context) => const connexion(),//premier page a s'ouvrire connexion
         '/': (context) => const Accueil(),//rejoin a la page de Accueil
