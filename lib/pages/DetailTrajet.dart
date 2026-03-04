@@ -51,7 +51,6 @@ class _DetailTrajetState extends State<DetailTrajet> {
             children: [
               const _TopBar(),
 
-              // Le contenu devient scrollable -> plus d'overflow
               Expanded(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
@@ -68,7 +67,6 @@ class _DetailTrajetState extends State<DetailTrajet> {
                       ),
                       const SizedBox(height: 12),
 
-                      // Carte 1: Timeline trajet
                       _CardShell(
                         child: _TripTimeline(
                           heureDepart: heureDepart,
@@ -85,7 +83,6 @@ class _DetailTrajetState extends State<DetailTrajet> {
 
                       const SizedBox(height: 12),
 
-                      // Carte 2: Conducteur
                       _CardShell(
                         child: Row(
                           children: [
@@ -95,9 +92,11 @@ class _DetailTrajetState extends State<DetailTrajet> {
                               decoration: BoxDecoration(
                                 color: const Color(0xFFF2F7FF),
                                 borderRadius: BorderRadius.circular(10),
-                                border: Border.all(color: const Color(0x220B2D57)),
+                                border:
+                                    Border.all(color: const Color(0x220B2D57)),
                               ),
-                              child: const Icon(Icons.person, color: Color(0xFF0B2D57)),
+                              child: const Icon(Icons.person,
+                                  color: Color(0xFF0B2D57)),
                             ),
                             const SizedBox(width: 10),
                             Expanded(
@@ -139,7 +138,6 @@ class _DetailTrajetState extends State<DetailTrajet> {
 
                       const SizedBox(height: 12),
 
-                      // Carte 3: Passagers + Prix
                       _CardShell(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -174,19 +172,22 @@ class _DetailTrajetState extends State<DetailTrajet> {
 
                       const SizedBox(height: 16),
 
-                      // Bouton dans le scroll (au lieu de Spacer qui overflow)
                       Align(
                         alignment: Alignment.centerLeft,
                         child: SizedBox(
                           height: 36,
                           child: ElevatedButton(
                             onPressed: () {
-                              debugPrint("Réserver");
+                              // MODIF ICI : redirection vers 
+                              Navigator.pushNamed(context, '/ConfirmationReservation');//redirection a la page de comfirmation
                             },
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF0B2D57),
-                              foregroundColor: Colors.white,
-                              padding: const EdgeInsets.symmetric(horizontal: 14),
+                              backgroundColor:
+                                  const Color.fromARGB(255, 4, 255, 63),//couleur boutton
+                              foregroundColor:
+                                  const Color.fromARGB(255, 0, 0, 0),
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 14),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(6),
                               ),
@@ -245,8 +246,6 @@ class _DetailTrajetState extends State<DetailTrajet> {
               title: const Text("Proposer un trajet"),
               onTap: () {
                 Navigator.pop(context);
-                // ⚠️ Mets une vraie route ici (une fois finit toutes les vu)
-                // Navigator.pushReplacementNamed(context, '/ProposerTrajet');
               },
             ),
             ListTile(
@@ -254,7 +253,6 @@ class _DetailTrajetState extends State<DetailTrajet> {
               title: const Text("Planning de mes trajets"),
               onTap: () {
                 Navigator.pop(context);
-                // Navigator.pushReplacementNamed(context, '/Planning');
               },
             ),
             ListTile(
@@ -262,7 +260,6 @@ class _DetailTrajetState extends State<DetailTrajet> {
               title: const Text("Mon solde"),
               onTap: () {
                 Navigator.pop(context);
-                // Navigator.pushReplacementNamed(context, '/Solde');
               },
             ),
             ListTile(
@@ -270,7 +267,6 @@ class _DetailTrajetState extends State<DetailTrajet> {
               title: const Text("Mon Profil"),
               onTap: () {
                 Navigator.pop(context);
-                // Navigator.pushReplacementNamed(context, '/Profil');
               },
             ),
             ListTile(
@@ -278,7 +274,6 @@ class _DetailTrajetState extends State<DetailTrajet> {
               title: const Text("Mes paramètres"),
               onTap: () {
                 Navigator.pop(context);
-                // Navigator.pushReplacementNamed(context, '/Parametres');
               },
             ),
             ListTile(
@@ -297,7 +292,7 @@ class _DetailTrajetState extends State<DetailTrajet> {
 }
 
 // ===================================================================
-// ✅ TOP BAR (style proche de la capture)
+// TOP BAR
 // ===================================================================
 
 class _TopBar extends StatelessWidget {
@@ -340,7 +335,8 @@ class _TopBar extends StatelessWidget {
           ),
           const Spacer(),
           InkWell(
-            onTap: () => Navigator.pushNamed(context, '/Recherchetrajetconnecter'),
+            onTap: () =>
+                Navigator.pushNamed(context, '/Recherchetrajetconnecter'),
             borderRadius: BorderRadius.circular(8),
             child: const Padding(
               padding: EdgeInsets.symmetric(horizontal: 8, vertical: 6),
@@ -370,10 +366,10 @@ class _TopBar extends StatelessWidget {
                   width: 40,
                   height: 40,
                   decoration: BoxDecoration(
-                    color: const Color(0xFF0B2D57),
+                    color: const Color.fromARGB(255, 6, 255, 19),
                     borderRadius: BorderRadius.circular(20),
                   ),
-                  child: const Icon(Icons.person, color: Colors.white),
+                  child: const Icon(Icons.person, color: Color.fromARGB(255, 0, 0, 0)),
                 ),
               ),
             ),
@@ -387,7 +383,7 @@ class _TopBar extends StatelessWidget {
 }
 
 // ===================================================================
-// Bottom bar (réseaux + ©)
+// Bottom bar
 // ===================================================================
 
 class _BottomBar extends StatelessWidget {
@@ -465,7 +461,7 @@ class _CardShell extends StatelessWidget {
 }
 
 // ===================================================================
-// Timeline "Détails du trajet"
+// Timeline
 // ===================================================================
 
 class _TripTimeline extends StatelessWidget {
@@ -532,60 +528,22 @@ class _TripTimeline extends StatelessWidget {
                 ],
               ),
             ),
-            SizedBox(
-              width: 22,
-              height: 160, // important pour que Positioned ait une base claire
-              child: Stack(
-                children: const [
-                  Positioned.fill(
-                    left: 10,
-                    child: SizedBox(width: 2, child: ColoredBox(color: Color(0xFF0B2D57))),
-                  ),
-                ],
-              ),
-            ),
             const SizedBox(width: 10),
             Expanded(
-              child: Stack(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Ligne + points ensemble dans un Stack commun plus simple
-                  Positioned(
-                    left: -32,
-                    top: 0,
-                    bottom: 0,
-                    child: SizedBox(
-                      width: 22,
-                      child: Stack(
-                        children: const [
-                          Positioned.fill(
-                            left: 10,
-                            child: SizedBox(width: 2, child: ColoredBox(color: Color(0xFF0B2D57))),
-                          ),
-                          _Dot(y: 0),
-                          _Dot(y: 44),
-                          _Dot(y: 92),
-                          _Dot(y: 140),
-                        ],
-                      ),
-                    ),
-                  ),
-
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(villeDepartConducteur, style: titleStyle),
-                      const SizedBox(height: 18),
-                      Text(villePointDepartPassager, style: titleStyle),
-                      const SizedBox(height: 2),
-                      Text(adresseDepart, style: subStyle),
-                      const SizedBox(height: 18),
-                      Text(villeEtapeConducteur, style: titleStyle),
-                      const SizedBox(height: 18),
-                      Text(villePointArriveePassager, style: titleStyle),
-                      const SizedBox(height: 2),
-                      Text(adresseArrivee, style: subStyle),
-                    ],
-                  ),
+                  Text(villeDepartConducteur, style: titleStyle),
+                  const SizedBox(height: 18),
+                  Text(villePointDepartPassager, style: titleStyle),
+                  const SizedBox(height: 2),
+                  Text(adresseDepart, style: subStyle),
+                  const SizedBox(height: 18),
+                  Text(villeEtapeConducteur, style: titleStyle),
+                  const SizedBox(height: 18),
+                  Text(villePointArriveePassager, style: titleStyle),
+                  const SizedBox(height: 2),
+                  Text(adresseArrivee, style: subStyle),
                 ],
               ),
             ),
@@ -594,7 +552,8 @@ class _TripTimeline extends StatelessWidget {
         const SizedBox(height: 12),
         Row(
           children: [
-            const Icon(Icons.event_seat_outlined, size: 18, color: Color(0xFF0B2D57)),
+            const Icon(Icons.event_seat_outlined,
+                size: 18, color: Color(0xFF0B2D57)),
             const SizedBox(width: 8),
             Text(
               "Nombre de places disponibles : $placesDispo",
@@ -607,27 +566,6 @@ class _TripTimeline extends StatelessWidget {
           ],
         ),
       ],
-    );
-  }
-}
-
-class _Dot extends StatelessWidget {
-  final double y;
-  const _Dot({required this.y});
-
-  @override
-  Widget build(BuildContext context) {
-    return Positioned(
-      top: y,
-      left: 3,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: const Color(0xFF0B2D57), width: 2),
-        ),
-        child: const SizedBox(width: 14, height: 14),
-      ),
     );
   }
 }

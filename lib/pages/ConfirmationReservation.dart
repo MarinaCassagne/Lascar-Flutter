@@ -318,7 +318,7 @@ class _TopBar extends StatelessWidget {
                   color: const Color(0xFF19C37D), // vert
                   borderRadius: BorderRadius.circular(19),
                 ),
-                child: const Icon(Icons.person, color: Colors.white),
+                child: const Icon(Icons.person, color: Color.fromARGB(255, 0, 0, 0)),//logo user
               ),
             ),
           ),

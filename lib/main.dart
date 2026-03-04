@@ -39,7 +39,7 @@ class MyApp extends StatelessWidget {
         '/Listetrajets': (context) => const Listetrajets(),//rejoin a la page de recherche corriger
         '/Reservationtrajet': (context) => const Reservationtrajet(),//rejoin a la page de recherche a la liste reservationconnecter
         '/DetailTrajet': (context) => const DetailTrajet(),//rejoin a la page de DetailTrajet
-        '/ComfirmationReservation': (context) => const ConfirmationReservation(),//rejoin a la page de ComfirmationReservation PlanningTrajets
+        '/ConfirmationReservation': (context) => const ConfirmationReservation(),//rejoin a la page de ComfirmationReservation PlanningTrajets
         '/': (context) => const PlanningTrajets(),//rejoin a la page de PlanningTrajets
       },
     );
