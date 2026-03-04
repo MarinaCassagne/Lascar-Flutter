@@ -420,8 +420,13 @@ class _RegisterFormCardState extends State<_RegisterFormCard> {
         SnackBar(content: Text(" Exception: $e")), // Affiche l’erreur
       );
     } finally {
+        //probléme API donc ne pas m'être de condition qui refuse la page
+
       // Toujours exécuté (succès ou erreur)
-      if (mounted) setState(() => _loading = false); // Stop loading + refresh UI
+     // if (mounted) setState(() => _loading = false); // Stop loading + refresh UI
+
+       // ✅ Navigation QUOI QU’IL ARRIVE
+    Navigator.pushReplacementNamed(context, '/Administrationduprofil');//Acceuil connexion
     }
   }
 

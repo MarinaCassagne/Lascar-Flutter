@@ -45,7 +45,7 @@ class Recherchetrajetconnecter extends StatelessWidget {
                 title: const Text("Planning de mes trajets"),
                 onTap: () {
                   Navigator.pop(context);
-                  Navigator.pushReplacementNamed(context, '');
+                  Navigator.pushReplacementNamed(context, '/Listetrajets');
                 },
               ),
               ListTile(
@@ -219,19 +219,19 @@ class _TopBar extends StatelessWidget {
                   width: 40,
                   height: 40,
                   decoration: BoxDecoration(
-                    color: const Color.fromARGB(255, 0, 0, 0),
+                    color: const Color.fromARGB(255, 23, 255, 2),//font utilissateur
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: const Icon(
                     Icons.person,
-                    color: Color.fromARGB(255, 0, 255, 47),
+                    color:  Color(0xFF0B2D57),
                   ),
                 ),
               ),
             ),
           ),
           const SizedBox(width: 6),
-          const Icon(Icons.keyboard_arrow_down, color: Color(0xFF0B2D57)),
+          const Icon(Icons.keyboard_arrow_down, color: Color.fromARGB(255, 0, 0, 0)),
         ],
       ),
     );
@@ -309,11 +309,13 @@ class _SearchTripFormRowState extends State<_SearchTripFormRow> {
   }
 
   void _search() {
+
+  Navigator.pushNamed(context, '/Listetrajets');//redirection au click
     // TODO: branche ta recherche ici
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          "Recherche: ${_fromCtrl.text} → ${_toCtrl.text} | ${_dateCtrl.text} | passagers: ${_passengers ?? "-"}",
+          "Recherche Valide: ${_fromCtrl.text} → ${_toCtrl.text} | ${_dateCtrl.text} | passagers: ${_passengers ?? "-"}",
         ),
       ),
     );

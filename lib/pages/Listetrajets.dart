@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 
 class Listetrajets extends StatelessWidget {
-  const Listetrajets ({super.key});
+  const Listetrajets({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // Données mock (tu pourras remplacer par ta liste depuis la BDD/API)
     final trips = <_TripItem>[
       _TripItem(
         departTime: "08:10",
@@ -36,59 +35,187 @@ class Listetrajets extends StatelessWidget {
       ),
     ];
 
-    return Container(
-      width: double.infinity,
-      height: double.infinity,
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            Color(0xFFBFE6FF),
-            Color(0xFFEAF6FF),
+    return Scaffold(
+      resizeToAvoidBottomInset: true,
+
+      drawer: Drawer(
+        child: SafeArea(
+          child: ListView(
+            padding: EdgeInsets.zero,
+            children: [
+              const DrawerHeader(
+                decoration: BoxDecoration(color: Color(0xFFAEDDFF)),
+                child: Text(
+                  "Menu",
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w800,
+                    color: Color(0xFF0B2D57),
+                  ),
+                ),
+              ),
+              ListTile(
+                leading: const Icon(Icons.person_add),
+                title: const Text("Espace membre"),
+                onTap: () {
+                  Navigator.pop(context);
+                  Navigator.pushReplacementNamed(context, '/Espacemembre');
+                },
+              ),
+              ListTile(
+                leading: const Icon(Icons.login),
+                title: const Text("Proposer un trajet"),
+                onTap: () {
+                  Navigator.pop(context);
+                  Navigator.pushReplacementNamed(context, '');
+                },
+              ),
+              ListTile(
+                leading: const Icon(Icons.login),
+                title: const Text("Planning de mes trajets"),
+                onTap: () {
+                  Navigator.pop(context);
+                  Navigator.pushReplacementNamed(context, '/Listetrajets');
+                },
+              ),
+              ListTile(
+                leading: const Icon(Icons.login),
+                title: const Text("Mon solde"),
+                onTap: () {
+                  Navigator.pop(context);
+                  Navigator.pushReplacementNamed(context, '');
+                },
+              ),
+              ListTile(
+                leading: const Icon(Icons.login),
+                title: const Text("Mon Profil"),
+                onTap: () {
+                  Navigator.pop(context);
+                  Navigator.pushReplacementNamed(context, '');
+                },
+              ),
+              ListTile(
+                leading: const Icon(Icons.login),
+                title: const Text("Mes paramètres"),
+                onTap: () {
+                  Navigator.pop(context);
+                  Navigator.pushReplacementNamed(context, '');
+                },
+              ),
+              ListTile(
+                leading: const Icon(Icons.login),
+                title: const Text("Se déconnecter"),
+                onTap: () {
+                  Navigator.pop(context);
+                  Navigator.pushReplacementNamed(context, '/');
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+
+      bottomNavigationBar: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Row(
+              children: [
+                InkWell(
+                  onTap: () => print("Instagram"),
+                  child: Image.asset("Instagram.png", width: 40, height: 40),
+                ),
+                const SizedBox(width: 16),
+                InkWell(
+                  onTap: () => print("Facebook"),
+                  child: Image.asset("Facebook.png", width: 40, height: 40),
+                ),
+                const SizedBox(width: 16),
+                InkWell(
+                  onTap: () => print("Twitter"),
+                  child: Image.asset("Twitter.png", width: 40, height: 40),
+                ),
+              ],
+            ),
+            ElevatedButton(
+              onPressed: () {},
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.grey.shade300,
+                foregroundColor: const Color(0xFF0B2D57),
+                elevation: 0,
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              ),
+              child: const Text("© 2025 LASCAR"),
+            ),
           ],
         ),
       ),
-      child: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
+
+      body: Container(
+        width: double.infinity,
+        height: double.infinity,
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Color(0xFFBFE6FF),
+              Color(0xFFEAF6FF),
+            ],
+          ),
+        ),
+        child: SafeArea(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                "Liste des trajets",
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w900,
-                  color: Color(0xFF0B2D57),
-                ),
-              ),
-              const SizedBox(height: 8),
-              const Text(
-                "Date de départ :  Mardi 10 février 2026",
-                style: TextStyle(
-                  fontSize: 12.5,
-                  fontWeight: FontWeight.w700,
-                  color: Color(0xFF35506B),
-                ),
-              ),
-              const SizedBox(height: 12),
+              const _TopBar(),
 
-              // LISTE
               Expanded(
-                child: ListView.separated(
-                  itemCount: trips.length,
-                  separatorBuilder: (_, __) => const SizedBox(height: 12),
-                  itemBuilder: (context, i) {
-                    return _TripCard(
-                      trip: trips[i],
-                      onConsult: () {
-                        // Navigue où tu veux
-                        // Navigator.pushNamed(context, '/detailTrajet', arguments: trips[i]);
-                        debugPrint("Consulter trajet #$i");
-                      },
-                    );
-                  },
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        "Liste des trajets",
+                        style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w900,
+                          color: Color(0xFF0B2D57),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      const Text(
+                        "Date de départ :  Mardi 10 février 2026",
+                        style: TextStyle(
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFF35506B),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+
+                      Expanded(
+                        child: ListView.separated(
+                          itemCount: trips.length,
+                          separatorBuilder: (_, __) => const SizedBox(height: 12),
+                          itemBuilder: (context, i) {
+                            return _TripCard(
+                              trip: trips[i],
+                              onConsult: () {
+                                Navigator.pushNamed(
+                                  context,
+                                  '/DetailTrajet',
+                                  arguments: trips[i],
+                                );
+                              },
+                            );
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ],
@@ -100,7 +227,81 @@ class Listetrajets extends StatelessWidget {
 }
 
 /* ---------------------------
-   UI: carte trajet (style image)
+   TOP BAR
+---------------------------- */
+
+class _TopBar extends StatelessWidget {
+  const _TopBar();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 64,
+      padding: const EdgeInsets.symmetric(horizontal: 18),
+      decoration: const BoxDecoration(
+        color: Color(0xFFAEDDFF),
+        boxShadow: [
+          BoxShadow(
+            blurRadius: 14,
+            offset: Offset(0, 4),
+            color: Color(0x22000000),
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 42,
+            height: 42,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: Image.asset("Logo_LAS'CAR.png", fit: BoxFit.cover),
+            ),
+          ),
+          const Spacer(),
+          InkWell(
+            onTap: () {
+              Navigator.pushNamed(context, '/Recherchetrajetconnecter');
+            },
+            child: const Row(
+              children: [
+                Icon(Icons.search, color: Color(0xFF0B2D57)),
+                SizedBox(width: 6),
+                Text(
+                  "Recherche",
+                  style: TextStyle(
+                    color: Color(0xFF0B2D57),
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 12),
+          Builder(
+            builder: (context) => InkWell(
+              onTap: () => Scaffold.of(context).openDrawer(),
+              child: Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: Color.fromARGB(255, 23, 255, 2),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: const Icon(Icons.person, color: Color(0xFF0B2D57)),
+              ),
+            ),
+          ),
+          const SizedBox(width: 6),
+          const Icon(Icons.keyboard_arrow_down),
+        ],
+      ),
+    );
+  }
+}
+
+/* ---------------------------
+   CARTE TRAJET
 ---------------------------- */
 
 class _TripCard extends StatelessWidget {
@@ -115,27 +316,15 @@ class _TripCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: double.infinity,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0x220B2D57)),
-        boxShadow: const [
-          BoxShadow(
-            blurRadius: 14,
-            offset: Offset(0, 6),
-            color: Color(0x14000000),
-          ),
-        ],
       ),
       child: Column(
         children: [
-          // Ligne principale (horaires + villes + prix)
           Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Petit “logo voiture”
               Container(
                 width: 44,
                 height: 44,
@@ -143,72 +332,34 @@ class _TripCard extends StatelessWidget {
                   color: const Color(0xFFAEDDFF),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: const Icon(
-                  Icons.directions_car,
-                  color: Color(0xFF0B2D57),
-                ),
+                child: const Icon(Icons.directions_car),
               ),
               const SizedBox(width: 12),
 
-              // Bloc infos trajets
               Expanded(
-                child: _TripLine(
-                  departTime: trip.departTime,
-                  departCity: trip.departCity,
-                  duration: trip.duration,
-                  arriveTime: trip.arriveTime,
-                  arriveCity: trip.arriveCity,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(trip.departCity),
+                    Text(trip.arriveCity),
+                  ],
                 ),
               ),
 
-              const SizedBox(width: 10),
-
-              // Prix
-              Text(
-                trip.price,
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w900,
-                  color: Color(0xFF0B2D57),
-                ),
-              ),
+              Text(trip.price),
             ],
           ),
 
-          const SizedBox(height: 12),
-          const Divider(height: 1, thickness: 1, color: Color(0x110B2D57)),
           const SizedBox(height: 10),
 
-          // Bas de carte (conducteur + bouton consulter)
           Row(
             children: [
               Expanded(
-                child: Text(
-                  trip.driverName,
-                  style: const TextStyle(
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.w700,
-                    color: Color(0xFF35506B),
-                  ),
-                ),
+                child: Text(trip.driverName),
               ),
               TextButton(
                 onPressed: onConsult,
-                style: TextButton.styleFrom(
-                  foregroundColor: const Color(0xFF0B2D57),
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: const [
-                    Text(
-                      "Consulter",
-                      style: TextStyle(fontWeight: FontWeight.w900),
-                    ),
-                    SizedBox(width: 8),
-                    _CircleArrow(),
-                  ],
-                ),
+                child: const Text("Consulter"),
               ),
             ],
           ),
@@ -218,194 +369,8 @@ class _TripCard extends StatelessWidget {
   }
 }
 
-class _TripLine extends StatelessWidget {
-  final String departTime;
-  final String departCity;
-  final String duration;
-  final String arriveTime;
-  final String arriveCity;
-
-  const _TripLine({
-    required this.departTime,
-    required this.departCity,
-    required this.duration,
-    required this.arriveTime,
-    required this.arriveCity,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    const labelStyle = TextStyle(
-      fontSize: 11.5,
-      fontWeight: FontWeight.w800,
-      color: Color(0xFF0B2D57),
-    );
-    const subStyle = TextStyle(
-      fontSize: 11.5,
-      height: 1.15,
-      fontWeight: FontWeight.w700,
-      color: Color(0xFF35506B),
-    );
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        // Ligne du haut : départ -> durée -> arrivée
-        Row(
-          children: [
-            _TimeBlock(
-              time: departTime,
-              label: "Heure départ",
-              labelStyle: labelStyle,
-            ),
-            const SizedBox(width: 10),
-
-            // Barre + durée au centre
-            Expanded(
-              child: Column(
-                children: [
-                  Row(
-                    children: const [
-                      _Dot(),
-                      Expanded(child: _Line()),
-                      _Dot(),
-                    ],
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    "Durée du\ntrajet",
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 10.5,
-                      fontWeight: FontWeight.w800,
-                      color: Colors.grey.shade500,
-                      height: 1.1,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
-            const SizedBox(width: 10),
-            _TimeBlock(
-              time: arriveTime,
-              label: "Heure arrivée",
-              labelStyle: labelStyle,
-              alignEnd: true,
-            ),
-          ],
-        ),
-
-        const SizedBox(height: 8),
-
-        // Ligne du bas : villes départ / arrivée
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                departCity,
-                style: subStyle,
-              ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(
-                arriveCity,
-                textAlign: TextAlign.right,
-                style: subStyle,
-              ),
-            ),
-          ],
-        ),
-      ],
-    );
-  }
-}
-
-class _TimeBlock extends StatelessWidget {
-  final String time;
-  final String label;
-  final TextStyle labelStyle;
-  final bool alignEnd;
-
-  const _TimeBlock({
-    required this.time,
-    required this.label,
-    required this.labelStyle,
-    this.alignEnd = false,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: alignEnd ? CrossAxisAlignment.end : CrossAxisAlignment.start,
-      children: [
-        Text(label, style: labelStyle),
-        const SizedBox(height: 3),
-        Text(
-          time,
-          style: const TextStyle(
-            fontSize: 13,
-            fontWeight: FontWeight.w900,
-            color: Color(0xFF0B2D57),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _CircleArrow extends StatelessWidget {
-  const _CircleArrow();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 26,
-      height: 26,
-      decoration: BoxDecoration(
-        color: const Color(0xFF0B2D57),
-        borderRadius: BorderRadius.circular(13),
-      ),
-      child: const Icon(Icons.chevron_right, color: Colors.white, size: 18),
-    );
-  }
-}
-
-class _Dot extends StatelessWidget {
-  const _Dot();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 10,
-      height: 10,
-      decoration: BoxDecoration(
-        color: const Color(0xFF0B2D57),
-        borderRadius: BorderRadius.circular(5),
-      ),
-    );
-  }
-}
-
-class _Line extends StatelessWidget {
-  const _Line();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 2,
-      margin: const EdgeInsets.symmetric(horizontal: 6),
-      decoration: BoxDecoration(
-        color: const Color(0xFF0B2D57),
-        borderRadius: BorderRadius.circular(2),
-      ),
-    );
-  }
-}
-
 /* ---------------------------
-   Modèle simple
+   MODEL
 ---------------------------- */
 
 class _TripItem {

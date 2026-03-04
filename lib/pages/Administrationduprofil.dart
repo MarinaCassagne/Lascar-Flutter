@@ -48,7 +48,7 @@ class Administrationduprofil extends StatelessWidget {
                 title: const Text("Planning de mes trajets"),
                 onTap: () {
                   Navigator.pop(context);
-                  Navigator.pushReplacementNamed(context, '');
+                  Navigator.pushReplacementNamed(context, '/planningTrajets');
                 },
               ),
                   ListTile(
@@ -193,7 +193,7 @@ class _TopBar extends StatelessWidget {
           const Spacer(),
           InkWell(
            onTap: () {
-  Navigator.pushNamed(context, '/Recherchetrajet');
+  Navigator.pushNamed(context, '/Recherchetrajetconnecter');
 },
             borderRadius: BorderRadius.circular(8),
             child: const Padding(

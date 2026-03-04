@@ -224,11 +224,11 @@ class _TopBar extends StatelessWidget {
                 child: Container(
                   width: 40,
                   height: 40,
-                  decoration: BoxDecoration(
-                    color: const Color.fromARGB(255, 0, 0, 0),
+                   decoration: BoxDecoration(
+                    color: const Color.fromARGB(255, 76, 252, 0),//fond utilisateur
                     borderRadius: BorderRadius.circular(20),
                   ),
-                  child: const Icon(Icons.person, color: Color.fromARGB(255, 0, 255, 47)),//logo utilisateur
+                  child: const Icon(Icons.person, color: Color.fromARGB(255, 0, 0, 0)),// icon utilisateur
                 ),
               ),
             ),
