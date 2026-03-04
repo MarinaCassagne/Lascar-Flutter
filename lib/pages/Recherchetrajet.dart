@@ -271,7 +271,7 @@ class _SearchTripFormRowState extends State<_SearchTripFormRow> {
 
   void _search() {
    
-  Navigator.pushNamed(context, '/connexion');//redirection au click connexion
+  Navigator.pushNamed(context, '/PlanningTrajets');//redirection au click plannig deco
     // TODO: branche ta recherche ici
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
