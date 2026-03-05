@@ -407,19 +407,20 @@ class _RegisterFormCardState extends State<_RegisterFormCard> {
         _formKey.currentState?.reset(); // Reset les champs du formulaire (validation etc.)
         _emailC.clear();
         _mdpC.clear();
-      } else {
+      } //else {
         // Sinon erreur API
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text("Erreur API: ${res.statusCode}")), // Affiche code erreur
-        );
-      }
-    } catch (e) {
+       // ScaffoldMessenger.of(context).showSnackBar(
+        //  SnackBar(content: Text("Erreur API: ${res.statusCode}")), // Affiche code erreur
+        //);
+     // }
+    //} catch (e) {
       // Si exception (ex: pas internet)
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(" Exception: $e")), // Affiche l’erreur
-      );
-    } finally {
+      //if (!mounted) return;
+      //ScaffoldMessenger.of(context).showSnackBar(
+       // SnackBar(content: Text(" Exception: $e")), // Affiche l’erreur
+      //);
+ } 
+    finally {
         //probléme API donc ne pas m'être de condition qui refuse la page
 
       // Toujours exécuté (succès ou erreur)

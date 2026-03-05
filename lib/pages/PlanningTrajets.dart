@@ -17,7 +17,7 @@ class PlanningTrajets extends StatelessWidget {
               const DrawerHeader(
                 decoration: BoxDecoration(color: Color(0xFFAEDDFF)),
                 child: Text(
-                  "Menu",
+                   "Menu",
                   style: TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.w800,
@@ -27,18 +27,58 @@ class PlanningTrajets extends StatelessWidget {
               ),
               ListTile(
                 leading: const Icon(Icons.person_add),
-                title: const Text("S'inscrire"),
+                title: const Text("Espace membre"),//A faire
                 onTap: () {
                   Navigator.pop(context);
-                  Navigator.pushReplacementNamed(context, '/inscription');
+                  Navigator.pushReplacementNamed(context, '/Espacemembre');//redirection OK
                 },
               ),
               ListTile(
                 leading: const Icon(Icons.login),
-                title: const Text("Se connecter"),
+                title: const Text("Proposer un trajet"),
                 onTap: () {
                   Navigator.pop(context);
-                  Navigator.pushReplacementNamed(context, '/connexion');
+                  Navigator.pushReplacementNamed(context, '');
+                },
+              ),
+                ListTile(
+                leading: const Icon(Icons.login),
+                title: const Text("Planning de mes trajets"),
+                onTap: () {
+                  Navigator.pop(context);
+                  Navigator.pushReplacementNamed(context, '/planningTrajets');
+                },
+              ),
+                  ListTile(
+                leading: const Icon(Icons.login),
+                title: const Text("Mon solde"),
+                onTap: () {
+                  Navigator.pop(context);
+                  Navigator.pushReplacementNamed(context, '');
+                },
+              ),
+                      ListTile(
+                leading: const Icon(Icons.login),
+                title: const Text("Mon Profil"),
+                onTap: () {
+                  Navigator.pop(context);
+                  Navigator.pushReplacementNamed(context, '');
+                },
+              ),
+                      ListTile(
+                leading: const Icon(Icons.login),
+                title: const Text("Mes paramètres"),
+                onTap: () {
+                  Navigator.pop(context);
+                  Navigator.pushReplacementNamed(context, '');
+                },
+              ),
+                   ListTile(
+                leading: const Icon(Icons.login),
+                title: const Text("Se déconnecter"),
+                onTap: () {
+                  Navigator.pop(context);
+                  Navigator.pushReplacementNamed(context, '/');//relier a l'accueil deco
                 },
               ),
             ],
@@ -102,7 +142,7 @@ class _TopBar extends StatelessWidget {
           ),
           const Spacer(),
           InkWell(
-            onTap: () => Navigator.pushNamed(context, '/Recherchetrajet'),
+            onTap: () => Navigator.pushNamed(context, '/Recherchetrajetconnecter'),
             borderRadius: BorderRadius.circular(8),
             child: const Padding(
               padding: EdgeInsets.symmetric(horizontal: 8, vertical: 6),
@@ -132,7 +172,7 @@ class _TopBar extends StatelessWidget {
                   width: 40,
                   height: 40,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFFE8B5),
+                    color: const Color.fromARGB(255, 38, 255, 0),
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: const Icon(Icons.person, color: Color(0xFF0B2D57)),

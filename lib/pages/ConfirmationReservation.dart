@@ -47,7 +47,7 @@ class ConfirmationReservation extends StatelessWidget {
                 leading: const Icon(Icons.calendar_month),
                 title: const Text("Planning de mes trajets"),
                 onTap: () {
-                  Navigator.pop(context);
+               Navigator.pushNamed(context, '/PlanningTrajets'); //redirection PlanningTrajets
                   // TODO route
                 },
               ),
@@ -64,6 +64,7 @@ class ConfirmationReservation extends StatelessWidget {
                 title: const Text("Mon Profil"),
                 onTap: () {
                   Navigator.pop(context);
+                   Navigator.pushNamed(context, '/PlanningTrajets'); //redirection PlanningTrajets
                   // TODO route
                 },
               ),
@@ -194,7 +195,7 @@ class ConfirmationReservation extends StatelessWidget {
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Icon(Icons.check_box, color: Color(0xFF2ECC71)),
+                            Icon(Icons.check_box, color: Color.fromARGB(255, 0, 255, 106)),
                             SizedBox(width: 10),
                             Expanded(
                               child: Text(
@@ -315,7 +316,7 @@ class _TopBar extends StatelessWidget {
                 width: 38,
                 height: 38,
                 decoration: BoxDecoration(
-                  color: const Color(0xFF19C37D), // vert
+                  color: const Color.fromARGB(255, 0, 255, 149), // vert
                   borderRadius: BorderRadius.circular(19),
                 ),
                 child: const Icon(Icons.person, color: Color.fromARGB(255, 0, 0, 0)),//logo user
