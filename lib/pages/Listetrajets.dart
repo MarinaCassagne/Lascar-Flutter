@@ -6,32 +6,32 @@ class Listetrajets extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final trips = <_TripItem>[
-      _TripItem(
+      _TripItem(//1
         departTime: "08:10",
-        departCity: "Ville point de départ\npassager",
+        departCity: "Ville point de départ Béziers\n passager",
         duration: "2h15",
         arriveTime: "10:25",
-        arriveCity: "Ville point d'arrivée\npassager",
-        price: "XXX,XX €",
-        driverName: "Prénom du conducteur",
+        arriveCity: "Ville point d'arrivée Montpellier\n passager",
+        price: "25,00 €",
+        driverName: "Pierre Anane",
       ),
-      _TripItem(
+      _TripItem(//2
         departTime: "11:30",
-        departCity: "Ville point de départ\npassager",
+        departCity: "Ville point de départ Béziers\n passager",
         duration: "1h40",
         arriveTime: "13:10",
-        arriveCity: "Ville point d'arrivée\npassager",
-        price: "XXX,XX €",
-        driverName: "Prénom du conducteur",
+        arriveCity: "Ville point d'arrivée Montpellier\n passager",
+        price: "26,21 €",
+        driverName: "Gile Bark",
       ),
-      _TripItem(
+      _TripItem(//3
         departTime: "16:05",
-        departCity: "Ville point de départ\npassager",
+        departCity: "Ville point de départ Béziers\npassager",
         duration: "3h05",
         arriveTime: "19:10",
-        arriveCity: "Ville point d'arrivée\npassager",
-        price: "XXX,XX €",
-        driverName: "Prénom du conducteur",
+        arriveCity: "Ville point d'arrivée Montpellier\npassager",
+        price: "30 €",
+        driverName: "Ad Banne",
       ),
     ];
 

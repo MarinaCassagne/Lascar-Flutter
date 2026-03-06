@@ -12,23 +12,23 @@ class _DetailTrajetState extends State<DetailTrajet> {
   final String heureDepart = "08:10";
   final String heureArrivee = "10:25";
 
-  final String villeDepartConducteur = "Ville de départ conducteur";
+  final String villeDepartConducteur = "Passager";
 
-  final String villePointDepartPassager = "Ville point de départ passager";
+  final String villePointDepartPassager = "Ville de départ Béziers";
   final String adresseDepart = "Adresse\npoint de RDV passager";
 
-  final String villeEtapeConducteur = "Ville étape conducteur";
+  final String villeEtapeConducteur = "Ville étape conducteur : A9 /A709 ";
 
-  final String villePointArriveePassager = "Ville point d'arrivée passager";
-  final String adresseArrivee = "Adresse\npoint de dépose passager";
+  final String villePointArriveePassager = "Ville point d'arrivée Montpellier";
+  final String adresseArrivee = "Adresse\npoint de dépose passager : Gare Saint Roch";
 
   final int placesDispo = 2;
 
-  final String prenomConducteur = "Prénom de conducteur";
-  final String modeleCouleur = "Modèle Couleur";
+  final String prenomConducteur = "Pierre Anane";
+  final String modeleCouleur = "Audi A4 Noir";
 
   final int nbPassagers = 1;
-  final double prixTrajet = 42.50;
+  final double prixTrajet = 25.50;//prix du trajet
 
   @override
   Widget build(BuildContext context) {

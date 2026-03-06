@@ -218,7 +218,7 @@ class _PlanningBody extends StatelessWidget {
             ),
             const SizedBox(height: 18),
 
-            // SECTION: Mes trajets / Conducteur
+            /*// SECTION: Mes trajets / Conducteur
             const _SectionLabel(title: "Mes trajets"),
             const SizedBox(height: 10),
             const _SubSectionLabel(title: "Conducteur"),
@@ -260,7 +260,7 @@ class _PlanningBody extends StatelessWidget {
                   const SnackBar(content: Text("Supprimer (trajet conducteur)")),
                 );
               },
-            ),
+            ),*/
 
             const SizedBox(height: 24),
 
@@ -271,12 +271,12 @@ class _PlanningBody extends StatelessWidget {
             const SizedBox(height: 12),
 
             _TripCard(
-              dateLabel: "Date de départ",
-              departHour: "Heure de départ",
-              departAddress: "Adresse point de RDV passager",
-              arriveHour: "Heure d'arrivée",
-              arriveAddress: "Adresse point de dépose passager",
-              passengersText: "X passagers",
+              dateLabel: "08/03/2026",
+              departHour: "Heure de départ : 8h10",
+              departAddress: "Adresse point de RDV passager : Béziers",
+              arriveHour: "Heure d'arrivée : 10:25",
+              arriveAddress: "Adresse point de dépose passager : Montpellier ",
+              passengersText: "1 passagers",
               onConsult: () {
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(content: Text("Consulter (réservation)")),
@@ -288,7 +288,7 @@ class _PlanningBody extends StatelessWidget {
                 );
               },
             ),
-            const SizedBox(height: 16),
+            /*const SizedBox(height: 16),
             _TripCard(
               dateLabel: "Date de départ",
               departHour: "Heure de départ",
@@ -306,7 +306,7 @@ class _PlanningBody extends StatelessWidget {
                   const SnackBar(content: Text("Supprimer (réservation)")),
                 );
               },
-            ),
+            ),*/
           ],
         ),
       ),

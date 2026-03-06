@@ -211,7 +211,7 @@ class ConfirmationReservation extends StatelessWidget {
                         ),
                         SizedBox(height: 10),
                         Text(
-                          "Réservation n°X",
+                          "Réservation n°X2358",
                           style: TextStyle(
                             fontSize: 12.5,
                             color: Color(0xFF0B2D57),

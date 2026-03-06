@@ -48,7 +48,7 @@ class Administrationduprofil extends StatelessWidget {
                 title: const Text("Planning de mes trajets"),
                 onTap: () {
                   Navigator.pop(context);
-                  Navigator.pushReplacementNamed(context, '/planningTrajets');
+                  Navigator.pushReplacementNamed(context, '/PlanningTrajets');
                 },
               ),
                   ListTile(
